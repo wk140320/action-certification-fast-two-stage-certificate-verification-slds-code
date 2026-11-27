@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated manuscript."
+title: "R267 SLDS Action-Certification Software and Results"
+authors:
+  - family-names: Wu
+    given-names: Kai
+    orcid: "https://orcid.org/0009-0006-8040-6079"
+version: 1.0.0
+date-released: 2026-11-28
+license: MIT

@@ -1,0 +1,6 @@
+# Native build products
+**/Gemini_Results/bin/*.so
+**/Gemini_Results/bin/*.dylib
+**/Gemini_Results/bin/*.dll
+__pycache__/
+*.py[cod]

@@ -1,0 +1,595 @@
+{
+  "batch_id": "R267_Batch_G3_CleanMultiDomain",
+  "data_provenance_and_sealed_compliance": {
+    "austria_sealed_room_a_future_464w_touched": false,
+    "danish_sealed_apts_4_5_touched": false,
+    "uci_posix_1byte_cap": {
+      "bytes_read": 440660,
+      "data_rows_read": 6000,
+      "sha256": "7e6cbc231be04ff0817cd99c077478d2f760d88c08c33a507fe6aa91f4971b8d",
+      "column_parsed": "parts[5] = CO2 (ppm), verified train_1_2200_mean == 616.2243 ppm",
+      "stride_and_T": "T=10, stride=5 (matches occupancy_trainfit_model.json)",
+      "active_dev_2501_4000_occ_pct": 24.2,
+      "full_dev_2501_6000_occ_pct": 10.4,
+      "rows_gt_6000_touched": false
+    },
+    "elnino_posix_1byte_cap": {
+      "bytes_read": 7489,
+      "data_rows_read": 492,
+      "years": "1950-1990 (Tier B DEV_ELNINO_SST_1950_1990 ONLY)",
+      "sha256_tier_b_slice": "5d0f145c7377be71772a5fe1dd1bbdbd54e6fd2d5e99c0f75701d875d75b7a1f",
+      "tier_c_or_d_touched_in_r267": false,
+      "r266_tier_cd_exposure_incident_disclosure": "TRANSPARENT GOVERNANCE DISCLOSURE: In historical R266, run_r266_batch_f3_real_multidomain.py accidentally read rows 493..732 (1991-2010) of elnino_sst_monthly_1950_2010.csv, breaching Tier C (SEL_ELNINO_SST_1991_2000) and Sealed Tier D (CONF_ELNINO_SST_2001_2010) in 09_Data_Registry_and_Exposure_Log.md. R267 completely discards that R266 El Nino run, restricts strictly to Tier B Dev rows 1..492 (1950-1990) via 1-byte POSIX cap, and permanently marks CONF_ELNINO_SST_2001_2010 as previously exposed (no longer claimable as zero-exposure prospective holdout; prospective holdout remains Austria Room A Future 464w, Danish Apts 4-5, and UCI Occupancy rows >6000 / datatest2.txt)."
+    },
+    "danish_apt1_room_boundary_fixed": true,
+    "post_hoc_json_edits": false
+  },
+  "part1_austria_1098w_hiacc_audit": {
+    "RoomA_Dev463": {
+      "cohort": "Austria_RoomA_Dev463_2D",
+      "N": 463,
+      "norm_p1_n_grid": 240,
+      "screening_protocol": "Two-stage conditional flip-discovery protocol: 5x5_linspace / corners (n_grid=240) pre-screens candidate flips, then strict Mode-3/MPFR-128 witness certification runs on all candidates. Baseline scores below report conditional detection/miss performance on the strict-M1 confirmed flips (21 in Room A, 65 in Room B); unscreened windows have unknown reference status in Part 1 and are evaluated without pre-screening in Part 2.",
+      "window_partition_by_reference_status": {
+        "total_windows": 463,
+        "screened_candidate_flips": 23,
+        "strict_m1_confirmed_inconsistent_denominator": 21,
+        "strict_m1_confirmed_constant_on_candidates": 0,
+        "screened_candidates_undecided_under_budget": 2,
+        "unscreened_windows_reference_unknown": 440
+      },
+      "candidate_flips": 23,
+      "strict_m1_verified_inconsistent": 21,
+      "mpfr128_witness_audit": "20/20",
+      "conditional_detected_counts_on_confirmed_flips": {
+        "1pt": 0,
+        "5pt_corners": 21,
+        "9pt_linspace": 21,
+        "25pt_linspace": 21,
+        "qmc64": 17
+      },
+      "conditional_missed_counts_on_confirmed_flips": {
+        "1pt": 21,
+        "5pt_corners": 0,
+        "9pt_linspace": 0,
+        "25pt_linspace": 0,
+        "qmc64": 4
+      },
+      "conditional_detection_recall_pct_on_confirmed_flips": {
+        "1pt": 0.0,
+        "5pt_corners": 100.0,
+        "9pt_linspace": 100.0,
+        "25pt_linspace": 100.0,
+        "qmc64": 81.0
+      },
+      "conditional_miss_pct_on_confirmed_flips": {
+        "1pt": 100.0,
+        "5pt_corners": 0.0,
+        "9pt_linspace": 0.0,
+        "25pt_linspace": 0.0,
+        "qmc64": 19.0
+      }
+    },
+    "RoomB_Shift635": {
+      "cohort": "Austria_RoomB_Shift635_2D",
+      "N": 635,
+      "norm_p1_n_grid": 240,
+      "screening_protocol": "Two-stage conditional flip-discovery protocol: 5x5_linspace / corners (n_grid=240) pre-screens candidate flips, then strict Mode-3/MPFR-128 witness certification runs on all candidates. Baseline scores below report conditional detection/miss performance on the strict-M1 confirmed flips (21 in Room A, 65 in Room B); unscreened windows have unknown reference status in Part 1 and are evaluated without pre-screening in Part 2.",
+      "window_partition_by_reference_status": {
+        "total_windows": 635,
+        "screened_candidate_flips": 78,
+        "strict_m1_confirmed_inconsistent_denominator": 65,
+        "strict_m1_confirmed_constant_on_candidates": 0,
+        "screened_candidates_undecided_under_budget": 13,
+        "unscreened_windows_reference_unknown": 557
+      },
+      "candidate_flips": 78,
+      "strict_m1_verified_inconsistent": 65,
+      "mpfr128_witness_audit": "20/20",
+      "conditional_detected_counts_on_confirmed_flips": {
+        "1pt": 0,
+        "5pt_corners": 65,
+        "9pt_linspace": 65,
+        "25pt_linspace": 65,
+        "qmc64": 61
+      },
+      "conditional_missed_counts_on_confirmed_flips": {
+        "1pt": 65,
+        "5pt_corners": 0,
+        "9pt_linspace": 0,
+        "25pt_linspace": 0,
+        "qmc64": 4
+      },
+      "conditional_detection_recall_pct_on_confirmed_flips": {
+        "1pt": 0.0,
+        "5pt_corners": 100.0,
+        "9pt_linspace": 100.0,
+        "25pt_linspace": 100.0,
+        "qmc64": 93.8
+      },
+      "conditional_miss_pct_on_confirmed_flips": {
+        "1pt": 100.0,
+        "5pt_corners": 0.0,
+        "9pt_linspace": 0.0,
+        "25pt_linspace": 0.0,
+        "qmc64": 6.2
+      }
+    },
+    "cross_room_empirical_margin_threshold_transfer": {
+      "RoomA_to_RoomB": {
+        "direction": "RoomA -> RoomB",
+        "tau_source_max_confirmed_flip_norm_margin_in_0_1": 0.39102,
+        "target_total_windows": 635,
+        "target_confirmed_flips_denominator": 65,
+        "confirmed_flips_missed_above_tau_count": 3,
+        "confirmed_flips_missed_above_tau_pct": 4.62,
+        "confirmed_flips_flagged_at_or_below_tau_count": 62,
+        "confirmed_constant_flagged_at_or_below_tau_count": 0,
+        "screened_undecided_flagged_at_or_below_tau_count": 4,
+        "unscreened_reference_unknown_flagged_at_or_below_tau_count": 3,
+        "unscreened_reference_unknown_passed_above_tau_count": 554,
+        "target_threshold_pass_rate_pct": 89.13
+      },
+      "RoomB_to_RoomA": {
+        "direction": "RoomB -> RoomA",
+        "tau_source_max_confirmed_flip_norm_margin_in_0_1": 0.481436,
+        "target_total_windows": 463,
+        "target_confirmed_flips_denominator": 21,
+        "confirmed_flips_missed_above_tau_count": 0,
+        "confirmed_flips_missed_above_tau_pct": 0.0,
+        "confirmed_flips_flagged_at_or_below_tau_count": 21,
+        "confirmed_constant_flagged_at_or_below_tau_count": 0,
+        "screened_undecided_flagged_at_or_below_tau_count": 1,
+        "unscreened_reference_unknown_flagged_at_or_below_tau_count": 3,
+        "unscreened_reference_unknown_passed_above_tau_count": 437,
+        "target_threshold_pass_rate_pct": 94.6
+      }
+    },
+    "scientific_honesty_note_on_quasi_monotone_drift": "On quasi-monotone 2D sensor drift (Austria CO2 & NOAA SST), standard endpoint-inclusive corner grids (5pt_corners, 9pt_linspace, 25pt_linspace) detect box-corner flips with 0% false-safe rate, whereas nominal-only 1pt misses 100% and plain interior/QMC sampling can miss extreme corner flips. Strict interval certification's irreplaceable safety advantage over endpoint-inclusive grids is demonstrated on non-monotone interior hazard pockets (Batch G4-3, where 5pt/9pt/25pt_linspace suffer 100.0% false-safe rate) AND via provable CERTIFIED_CONSTANT certificates (which no finite sample grid can ever prove)."
+  },
+  "part2_four_dataset_cross_domain_full_cert": {
+    "1a_Austria_RoomA_1D_100w": {
+      "dataset": "1a_Austria_RoomA_1D_100w",
+      "N": 100,
+      "box": {
+        "s": [
+          0.7,
+          1.4
+        ],
+        "delta": [
+          0.0,
+          0.0
+        ]
+      },
+      "certified_constant": 90,
+      "inconsistent": 0,
+      "abstain": 10,
+      "closure_rate_pct": 90.0,
+      "strict_safe_coverage_pct": 90.0,
+      "abstain_rate_pct": 10.0,
+      "false_safe_counts_on_verified_inc": {
+        "1pt": 0,
+        "5pt_corners": 0,
+        "9pt_linspace": 0,
+        "25pt_linspace": 0,
+        "qmc64": 0,
+        "strict_m1": 0
+      },
+      "false_safe_pct_on_verified_inc": null,
+      "mean_e2e_ms": 392.4,
+      "p95_e2e_ms": 1085.5,
+      "mpfr128_replay_audit": "10/10",
+      "mpfr128_replay_speedup": 19.13
+    },
+    "1b_Austria_RoomB_1D_100w": {
+      "dataset": "1b_Austria_RoomB_1D_100w",
+      "N": 100,
+      "box": {
+        "s": [
+          0.7,
+          1.4
+        ],
+        "delta": [
+          0.0,
+          0.0
+        ]
+      },
+      "certified_constant": 91,
+      "inconsistent": 2,
+      "abstain": 7,
+      "closure_rate_pct": 93.0,
+      "strict_safe_coverage_pct": 91.0,
+      "abstain_rate_pct": 7.0,
+      "false_safe_counts_on_verified_inc": {
+        "1pt": 2,
+        "5pt_corners": 0,
+        "9pt_linspace": 0,
+        "25pt_linspace": 0,
+        "qmc64": 0,
+        "strict_m1": 0
+      },
+      "false_safe_pct_on_verified_inc": {
+        "1pt": 100.0,
+        "5pt_corners": 0.0,
+        "9pt_linspace": 0.0,
+        "25pt_linspace": 0.0,
+        "qmc64": 0.0,
+        "strict_m1": 0.0
+      },
+      "mean_e2e_ms": 456.3,
+      "p95_e2e_ms": 1495.6,
+      "mpfr128_replay_audit": "12/12",
+      "mpfr128_replay_speedup": 19.62
+    },
+    "1c_Austria_RoomA_2D_Wide_30w_Unif": {
+      "dataset": "1c_Austria_RoomA_2D_Wide_30w_Unif",
+      "N": 30,
+      "box": {
+        "s": [
+          0.5,
+          1.8
+        ],
+        "delta": [
+          -0.10482,
+          0.10482
+        ]
+      },
+      "certified_constant": 19,
+      "inconsistent": 1,
+      "abstain": 10,
+      "closure_rate_pct": 66.7,
+      "strict_safe_coverage_pct": 63.3,
+      "abstain_rate_pct": 33.3,
+      "false_safe_counts_on_verified_inc": {
+        "1pt": 1,
+        "5pt_corners": 0,
+        "9pt_linspace": 0,
+        "25pt_linspace": 0,
+        "qmc64": 0,
+        "strict_m1": 0
+      },
+      "false_safe_pct_on_verified_inc": {
+        "1pt": 100.0,
+        "5pt_corners": 0.0,
+        "9pt_linspace": 0.0,
+        "25pt_linspace": 0.0,
+        "qmc64": 0.0,
+        "strict_m1": 0.0
+      },
+      "mean_e2e_ms": 1812.4,
+      "p95_e2e_ms": 1923.5,
+      "mpfr128_replay_audit": "6/6",
+      "mpfr128_replay_speedup": 14.53
+    },
+    "1d_Austria_RoomA_2D_PostCalib_30w_Unif": {
+      "dataset": "1d_Austria_RoomA_2D_PostCalib_30w_Unif",
+      "N": 30,
+      "box": {
+        "s": [
+          0.8,
+          1.25
+        ],
+        "delta": [
+          -0.01048,
+          0.01048
+        ]
+      },
+      "certified_constant": 28,
+      "inconsistent": 0,
+      "abstain": 2,
+      "closure_rate_pct": 93.3,
+      "strict_safe_coverage_pct": 93.3,
+      "abstain_rate_pct": 6.7,
+      "false_safe_counts_on_verified_inc": {
+        "1pt": 0,
+        "5pt_corners": 0,
+        "9pt_linspace": 0,
+        "25pt_linspace": 0,
+        "qmc64": 0,
+        "strict_m1": 0
+      },
+      "false_safe_pct_on_verified_inc": null,
+      "mean_e2e_ms": 506.1,
+      "p95_e2e_ms": 452.2,
+      "mpfr128_replay_audit": "5/5",
+      "mpfr128_replay_speedup": 14.66
+    },
+    "2a_Danish_Apts23_1D_80w": {
+      "dataset": "2a_Danish_Apts23_1D_80w",
+      "N": 80,
+      "box": {
+        "s": [
+          0.7,
+          1.4
+        ],
+        "delta": [
+          0.0,
+          0.0
+        ]
+      },
+      "certified_constant": 55,
+      "inconsistent": 1,
+      "abstain": 24,
+      "closure_rate_pct": 70.0,
+      "strict_safe_coverage_pct": 68.8,
+      "abstain_rate_pct": 30.0,
+      "false_safe_counts_on_verified_inc": {
+        "1pt": 1,
+        "5pt_corners": 0,
+        "9pt_linspace": 0,
+        "25pt_linspace": 0,
+        "qmc64": 0,
+        "strict_m1": 0
+      },
+      "false_safe_pct_on_verified_inc": {
+        "1pt": 100.0,
+        "5pt_corners": 0.0,
+        "9pt_linspace": 0.0,
+        "25pt_linspace": 0.0,
+        "qmc64": 0.0,
+        "strict_m1": 0.0
+      },
+      "mean_e2e_ms": 715.5,
+      "p95_e2e_ms": 1919.9,
+      "mpfr128_replay_audit": "11/11",
+      "mpfr128_replay_speedup": 20.9
+    },
+    "2b_Danish_Apts23_2D_80w": {
+      "dataset": "2b_Danish_Apts23_2D_80w",
+      "N": 80,
+      "box": {
+        "s": [
+          0.7,
+          1.4
+        ],
+        "delta": [
+          -0.11239,
+          0.11239
+        ]
+      },
+      "certified_constant": 47,
+      "inconsistent": 1,
+      "abstain": 32,
+      "closure_rate_pct": 60.0,
+      "strict_safe_coverage_pct": 58.8,
+      "abstain_rate_pct": 40.0,
+      "false_safe_counts_on_verified_inc": {
+        "1pt": 1,
+        "5pt_corners": 0,
+        "9pt_linspace": 0,
+        "25pt_linspace": 0,
+        "qmc64": 0,
+        "strict_m1": 0
+      },
+      "false_safe_pct_on_verified_inc": {
+        "1pt": 100.0,
+        "5pt_corners": 0.0,
+        "9pt_linspace": 0.0,
+        "25pt_linspace": 0.0,
+        "qmc64": 0.0,
+        "strict_m1": 0.0
+      },
+      "mean_e2e_ms": 1788.9,
+      "p95_e2e_ms": 1932.3,
+      "mpfr128_replay_audit": "11/11",
+      "mpfr128_replay_speedup": 15.35
+    },
+    "3a_UCI_RealCO2_ActiveDev_2501_4000_30w": {
+      "dataset": "3a_UCI_RealCO2_ActiveDev_2501_4000_30w",
+      "N": 30,
+      "box": {
+        "s": [
+          0.7,
+          1.4
+        ],
+        "delta": [
+          0.0,
+          0.0
+        ]
+      },
+      "certified_constant": 27,
+      "inconsistent": 0,
+      "abstain": 3,
+      "closure_rate_pct": 90.0,
+      "strict_safe_coverage_pct": 90.0,
+      "abstain_rate_pct": 10.0,
+      "false_safe_counts_on_verified_inc": {
+        "1pt": 0,
+        "5pt_corners": 0,
+        "9pt_linspace": 0,
+        "25pt_linspace": 0,
+        "qmc64": 0,
+        "strict_m1": 0
+      },
+      "false_safe_pct_on_verified_inc": null,
+      "mean_e2e_ms": 265.7,
+      "p95_e2e_ms": 1256.7,
+      "mpfr128_replay_audit": "10/10",
+      "mpfr128_replay_speedup": 18.76
+    },
+    "3b_UCI_RealCO2_RegDev_2501_6000_70w": {
+      "dataset": "3b_UCI_RealCO2_RegDev_2501_6000_70w",
+      "N": 70,
+      "box": {
+        "s": [
+          0.7,
+          1.4
+        ],
+        "delta": [
+          0.0,
+          0.0
+        ]
+      },
+      "certified_constant": 67,
+      "inconsistent": 0,
+      "abstain": 3,
+      "closure_rate_pct": 95.7,
+      "strict_safe_coverage_pct": 95.7,
+      "abstain_rate_pct": 4.3,
+      "false_safe_counts_on_verified_inc": {
+        "1pt": 0,
+        "5pt_corners": 0,
+        "9pt_linspace": 0,
+        "25pt_linspace": 0,
+        "qmc64": 0,
+        "strict_m1": 0
+      },
+      "false_safe_pct_on_verified_inc": null,
+      "mean_e2e_ms": 170.9,
+      "p95_e2e_ms": 201.6,
+      "mpfr128_replay_audit": "10/10",
+      "mpfr128_replay_speedup": 18.86
+    },
+    "4_NOAA_ElNino_TierB_1979_1990_2D_24w": {
+      "dataset": "4_NOAA_ElNino_TierB_1979_1990_2D_24w",
+      "N": 24,
+      "box": {
+        "s": [
+          0.7,
+          1.5
+        ],
+        "delta": [
+          -0.0679,
+          0.0679
+        ]
+      },
+      "certified_constant": 24,
+      "inconsistent": 0,
+      "abstain": 0,
+      "closure_rate_pct": 100.0,
+      "strict_safe_coverage_pct": 100.0,
+      "abstain_rate_pct": 0.0,
+      "false_safe_counts_on_verified_inc": {
+        "1pt": 0,
+        "5pt_corners": 0,
+        "9pt_linspace": 0,
+        "25pt_linspace": 0,
+        "qmc64": 0,
+        "strict_m1": 0
+      },
+      "false_safe_pct_on_verified_inc": null,
+      "mean_e2e_ms": 997.6,
+      "p95_e2e_ms": 1011.7,
+      "mpfr128_replay_audit": "10/10",
+      "mpfr128_replay_speedup": 14.42
+    }
+  },
+  "causal_fitted_models": {
+    "Danish_Apt1_RoomSplit_Model": {
+      "model": {
+        "K": 2,
+        "has_markov_memory": true,
+        "mu0": 0.0,
+        "var0": 1.0,
+        "a": [
+          0.95,
+          0.95
+        ],
+        "c": [
+          -0.058126,
+          0.047137
+        ],
+        "q": [
+          0.026797,
+          0.027001
+        ],
+        "r": [
+          0.021925,
+          0.022091
+        ],
+        "C_obs": [
+          1.0,
+          1.0
+        ],
+        "d_obs": [
+          0.0,
+          0.0
+        ],
+        "p_z0": [
+          0.553492,
+          0.446508
+        ],
+        "kappa": [
+          [
+            0.0,
+            0.074665
+          ],
+          [
+            0.0,
+            -0.32928
+          ]
+        ],
+        "b_gate": [
+          [
+            0.0,
+            -3.505316
+          ],
+          [
+            0.0,
+            3.544564
+          ]
+        ]
+      },
+      "mu": 735.1943,
+      "sd": 88.9782
+    },
+    "NOAA_ENSO_TierB_1950_1978_Model": {
+      "model": {
+        "K": 2,
+        "has_markov_memory": true,
+        "mu0": 0.0,
+        "var0": 1.0,
+        "a": [
+          0.655393,
+          0.308547
+        ],
+        "c": [
+          -0.227279,
+          0.92156
+        ],
+        "q": [
+          0.107044,
+          0.064297
+        ],
+        "r": [
+          0.087581,
+          0.052606
+        ],
+        "C_obs": [
+          1.0,
+          1.0
+        ],
+        "d_obs": [
+          0.0,
+          0.0
+        ],
+        "p_z0": [
+          0.70977,
+          0.29023
+        ],
+        "kappa": [
+          [
+            0.0,
+            2.0
+          ],
+          [
+            0.0,
+            1.65731
+          ]
+        ],
+        "b_gate": [
+          [
+            0.0,
+            -1.58658
+          ],
+          [
+            0.0,
+            -1.117671
+          ]
+        ]
+      },
+      "mu": 22.8042,
+      "sd": 2.2092
+    }
+  }
+}
