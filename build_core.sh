@@ -2,7 +2,7 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-R267="$HERE/Gemini_Revision_R267_ZeroDefect_and_Q1Pivot/Gemini_Results"
+R267="$HERE/paper_implementation/artifacts"
 CSRC="$R267/c_src"
 BIN="$R267/bin"
 mkdir -p "$BIN"
@@ -37,15 +37,15 @@ read -r -a FLINT_CFLAGS_ARR <<< "$FLINT_CFLAGS"
 read -r -a FLINT_LIBS_ARR <<< "$FLINT_LIBS"
 
 "$CC" -O3 -Wall -Wextra -shared -fPIC -frounding-math -ffp-contract=off \
-  "${MPFR_CFLAGS_ARR[@]}" -I"$CSRC" "$CSRC/r267_verifier.c" \
-  "${MPFR_LIBS_ARR[@]}" -lm -o "$BIN/libr267_verifier.so"
+  "${MPFR_CFLAGS_ARR[@]}" -I"$CSRC" "$CSRC/action_certificate_verifier.c" \
+  "${MPFR_LIBS_ARR[@]}" -lm -o "$BIN/libaction_verifier.so"
 "$CC" -O3 -Wall -Wextra -shared -fPIC -frounding-math -ffp-contract=off \
-  "${MPFR_CFLAGS_ARR[@]}" -I"$CSRC" "$CSRC/r267_multidim_verifier.c" \
-  "${MPFR_LIBS_ARR[@]}" -lm -o "$BIN/libr267_multidim_verifier.so"
+  "${MPFR_CFLAGS_ARR[@]}" -I"$CSRC" "$CSRC/multidimensional_interval_verifier.c" \
+  "${MPFR_LIBS_ARR[@]}" -lm -o "$BIN/libmultidimensional_action_verifier.so"
 "$CC" -O3 -Wall -Wextra -shared -fPIC -I"$CSRC" \
-  "$CSRC/r267_point_eval_helper.c" -lm -o "$BIN/libr267_point_eval.so"
+  "$CSRC/point_posterior_evaluator.c" -lm -o "$BIN/libposterior_point_evaluator.so"
 "$CC" -O3 -Wall -Wextra -shared -fPIC -frounding-math -ffp-contract=off \
-  "${FLINT_CFLAGS_ARR[@]}" -I"$CSRC" "$CSRC/r267_arb_verifier.c" \
-  "${FLINT_LIBS_ARR[@]}" -lm -o "$BIN/libr267_arb_verifier.so"
+  "${FLINT_CFLAGS_ARR[@]}" -I"$CSRC" "$CSRC/arb_interval_verifier.c" \
+  "${FLINT_LIBS_ARR[@]}" -lm -o "$BIN/libarb_action_verifier.so"
 
 echo "Built R267 native libraries into $BIN"

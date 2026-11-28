@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the associated manuscript."
-title: "R267 SLDS Action-Certification Software and Results"
+title: "Action Certification and Fast Two-Stage Certificate Verification for Learned Switching Linear Dynamical Systems under Noise-Variance Scaling and Observation Shifts"
 authors:
   - family-names: Wu
     given-names: Kai

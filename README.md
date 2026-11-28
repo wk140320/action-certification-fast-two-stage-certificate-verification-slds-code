@@ -1,27 +1,27 @@
-# R267 SLDS Action-Certification Software and Results
+# Action Certification and Fast Two-Stage Certificate Verification for Learned Switching Linear Dynamical Systems under Noise-Variance Scaling and Observation Shifts
 
-This repository provides the R267 C/Python verifier source, the archived R267 experiment scripts, aggregate machine-readable results, and selected predecessor modules/configuration used in the manuscript.
+## Software and experimental artifacts
 
-## Contents and scope
+This repository contains the C and Python implementation, archived experiment scripts and machine-readable result summaries associated with the paper.
 
-- `Gemini_Revision_R267_ZeroDefect_and_Q1Pivot/Gemini_Results/c_src/`: C source for the R267 verifier and point-evaluation kernels.
-- `.../src/`: Python API and joint-certification wrapper.
-- `.../scripts/`: archived build and experiment scripts; see `RUN_STATUS.md` for their input requirements.
-- `.../Batch_G1...` through `.../Batch_G5...`: archived result summaries and preregistration record.
-- `DATA_SOURCES.md`: upstream dataset records, reuse terms and manuscript partitions.
-- `R267_Code_and_Results_v1.0.0.zip`: checksummed source/results release archive.
-- `BUILD_STATUS.md`: local build receipt and exact scope.
+- paper_implementation/artifacts/c_src/: native verifier kernels and point-evaluation code.
+- paper_implementation/artifacts/src/: Python interfaces and joint-certification wrapper.
+- paper_implementation/artifacts/scripts/: experiment runners and build scripts.
+- paper_implementation/artifacts/Batch_G1... through .../Batch_G5...: archived result summaries and preregistration record.
+- DATA_SOURCES.md: dataset records, reuse terms and manuscript partitions.
+- Action_Certification_Fast_Two_Stage_Certificate_Verification_SLDS_Code_v1.0.0.zip: versioned source-and-results release archive.
+- BUILD_STATUS.md and RUN_STATUS.md: build receipt and exact reproduction boundaries.
 
-Download the fixed release archive: [R267_Code_and_Results_v1.0.0.zip](R267_Code_and_Results_v1.0.0.zip).
+Download the fixed release archive: [Action_Certification_Fast_Two_Stage_Certificate_Verification_SLDS_Code_v1.0.0.zip](Action_Certification_Fast_Two_Stage_Certificate_Verification_SLDS_Code_v1.0.0.zip).
 
-The original paper uses four public datasets. The Danish and UCI source files are mirrored in the companion data repository; Austria is available from Zenodo and NOAA ERSSTv5 from NOAA/NCEI. The original sources remain authoritative.
+The paper uses four public datasets. Danish and UCI source files are mirrored in the companion [data repository](https://github.com/wk140320/action-certification-fast-two-stage-certificate-verification-slds-data); Austria is available from Zenodo and NOAA ERSSTv5 from NOAA/NCEI. The original sources remain authoritative.
 
-## Build the core native libraries
+## Build the native libraries
 
-Requirements: a C compiler, GMP and MPFR development headers/libraries; FLINT/Arb is additionally required for the optional Arb comparison library. Run `./build_core.sh`. The script builds native libraries from the checked-in C sources; it does not rebuild historical baseline binaries or replay the full G1–G5 pipeline.
+Requirements: a C compiler, GMP and MPFR development headers/libraries; FLINT/Arb is additionally required for the optional Arb comparison library. Run ./build_core.sh. The script builds native libraries from the checked-in C sources; it does not rebuild historical baseline binaries or replay every archived experiment.
 
-The build is provided as source instructions. The public release is not represented as a clean-room reproduction receipt. Several experiment runners refer to historical predecessor inputs and dataset files not bundled here. Their exact missing inputs and the scope of available artifacts are documented in `RUN_STATUS.md`.
+The release provides source and build instructions. It is not presented as a clean-room reproduction receipt. Some experiment runners refer to predecessor inputs and dataset files that are not bundled here; their exact requirements are documented in RUN_STATUS.md.
 
 ## License
 
-Original software source files are released under the MIT License. Third-party dataset files keep their upstream licenses; see `DATA_SOURCES.md`.
+Original software source files are released under the MIT License. Third-party dataset files keep their upstream licenses; see DATA_SOURCES.md.
